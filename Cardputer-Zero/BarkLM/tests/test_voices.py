@@ -24,7 +24,7 @@ class Phrases(unittest.TestCase):
         phrases = voices.load_phrases()
         self.assertEqual(27, len(phrases))
         self.assertEqual(set(voices.PHRASE_IDS), set(phrases))
-        for wording in ("au", "nz", "uk"):
+        for wording in ("au", "nz", "uk", "fr"):
             self.assertEqual(27, len({p[wording] for p in phrases.values()}))
 
     def test_new_zealand_wording_has_sweet_as_and_bro(self):
@@ -37,12 +37,18 @@ class Phrases(unittest.TestCase):
         for word in ("tea", "rather", "blimey"):
             self.assertIn(word, text)
 
+    def test_french_wording_is_comedy_french(self):
+        text = " ".join(p["fr"].lower() for p in voices.load_phrases().values())
+        for word in ("zut", "ooh la la", "monsieur"):
+            self.assertIn(word, text)
+
     def test_voice_decides_the_wording(self):
         phrases = voices.load_phrases()
         for voice in ("gruff", "normal", "high"):
             self.assertEqual(phrases["low-loud-long"]["au"], voices.phrase("low-loud-long", voice))
         self.assertEqual(phrases["low-loud-long"]["nz"], voices.phrase("low-loud-long", "kiwi"))
         self.assertEqual(phrases["low-loud-long"]["uk"], voices.phrase("low-loud-long", "british"))
+        self.assertEqual(phrases["low-loud-long"]["fr"], voices.phrase("low-loud-long", "french"))
 
 
 class Buckets(unittest.TestCase):
