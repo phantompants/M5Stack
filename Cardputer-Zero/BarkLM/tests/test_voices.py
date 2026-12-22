@@ -57,9 +57,9 @@ class Phrases(unittest.TestCase):
         for word in ("phishing", "patch", "firewall"):
             self.assertIn(word, text)
 
-    def test_manager_wording_talks_projects(self):
+    def test_manager_wording_is_a_dog_running_projects(self):
         text = " ".join(p["manager"].lower() for p in voices.load_phrases().values())
-        for word in ("milestone", "stakeholder", "offline"):
+        for word in ("walk", "ball", "sniff", "milestone", "stakeholder"):
             self.assertIn(word, text)
 
     def test_voice_decides_the_wording(self):
