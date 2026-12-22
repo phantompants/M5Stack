@@ -150,7 +150,7 @@ def main(argv=None) -> int:
     mode.add_argument("--split", nargs=2, metavar=("TAKE.wav", "VOICE"),
                       help="cut one reading of all 27 lines into that voice's sound files")
     mode.add_argument("--derive", action="store_true", help="make gruff and high voices from the normal one")
-    mode.add_argument("--script", choices=("au", "nz", "uk", "fr", "pirate", "engineer", "cyber", "nanna"), help="print the 27 lines to read, in order")
+    mode.add_argument("--script", choices=("au", "nz", "uk", "fr", "pirate", "engineer", "cyber", "manager"), help="print the 27 lines to read, in order")
     mode.add_argument("--screenshots", metavar="DIR", help="draw sample screens (needs Pillow)")
     args = p.parse_args(argv)
     try:
