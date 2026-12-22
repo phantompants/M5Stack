@@ -149,6 +149,15 @@ class Sounds(unittest.TestCase):
         self.assertGreater(lengths["gruff"], lengths["normal"])
         self.assertLess(lengths["high"], lengths["normal"])
 
+class Shipped(unittest.TestCase):
+    def test_every_voice_ships_all_27_sound_files(self):
+        for voice in voices.VOICES:
+            for phrase_id in voices.PHRASE_IDS:
+                with self.subTest(voice=voice, phrase=phrase_id):
+                    with wave.open(str(voices.SHIPPED / voice / f"{phrase_id}.wav")) as w:
+                        self.assertEqual(2, w.getsampwidth())
+                        self.assertGreater(w.getnframes() / w.getframerate(), 0.3)
+
 
 if __name__ == "__main__":
     unittest.main()

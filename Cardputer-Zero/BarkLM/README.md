@@ -6,8 +6,7 @@ and shows a guess at the intent with a confidence, or **not sure**. It runs
 entirely on the device. There is no account, API key or network use, and nothing
 is worn by the dog.
 
-> **No voice audio is included yet.** Phrases show on screen, but stay silent
-> until you add the sound files (see [Voices](#voices)).
+> Sound files for all ten voices are included. They are AI-generated speech.
 
 > **The results are unproven. This is not a vet check.** The guesses come from
 > hand-written rules about how a bark sounds. They have never been tested
@@ -61,88 +60,31 @@ quiet or loud, change `quiet_db` and `loud_db` in the settings.
 
 ## Voices
 
-Sound files go in `voices/<voice>/<pitch>-<volume>-<length>.wav`, where voice is
-`normal`, `high`, `gruff`, `kiwi`, `british`, `french`, `pirate`, `engineer`, `cyber` or `manager`. You only need to record eight voices:
+All ten voices are included, 27 sound files each, in
+`voices/<voice>/<pitch>-<volume>-<length>.wav`. The voice names are `normal`,
+`high`, `gruff`, `kiwi`, `british`, `french`, `pirate`, `engineer`, `cyber` and
+`manager`. They are AI-generated speech (Google text-to-speech), cut from one
+reading per voice. Accents are only as good as the generator made them.
 
-1. Print the lines, in order, for an Australian, a New Zealand, a British, a French-accented, a pirate, a signalling engineer, a cybersecurity engineer and a project manager reader:
+To replace a voice with your own recording:
+
+1. Print its lines in order, using `au` (normal, high, gruff), `nz`, `uk`, `fr`,
+   `pirate`, `engineer`, `cyber` or `manager`:
 
 ```bash
 python barklm_cp0.py --script au
 ```
 
-```bash
-python barklm_cp0.py --script nz
-```
-
-```bash
-python barklm_cp0.py --script uk
-```
-
-```bash
-python barklm_cp0.py --script fr
-```
-
-```bash
-python barklm_cp0.py --script pirate
-```
-
-```bash
-python barklm_cp0.py --script engineer
-```
-
-```bash
-python barklm_cp0.py --script cyber
-```
-
-```bash
-python barklm_cp0.py --script manager
-```
-
-2. Each reads all 27 lines into one 16-bit WAV file, pausing for at least a second
+2. Read all 27 lines into one 16-bit WAV file, pausing for at least a second
    between lines and not pausing that long within one.
-3. Cut each reading into files:
+3. Cut it into files, naming the voice:
 
 ```bash
-python barklm_cp0.py --split aussie-take.wav normal
+python barklm_cp0.py --split my-take.wav normal
 ```
 
-```bash
-python barklm_cp0.py --split kiwi-take.wav kiwi
-```
-
-```bash
-python barklm_cp0.py --split british-take.wav british
-```
-
-```bash
-python barklm_cp0.py --split french-take.wav french
-```
-
-```bash
-python barklm_cp0.py --split pirate-take.wav pirate
-```
-
-```bash
-python barklm_cp0.py --split engineer-take.wav engineer
-```
-
-```bash
-python barklm_cp0.py --split cyber-take.wav cyber
-```
-
-```bash
-python barklm_cp0.py --split manager-take.wav manager
-```
-
-4. Make the gruff and high-pitched voices from the Australian one:
-
-```bash
-python barklm_cp0.py --derive
-```
-
-These two are the same reading played slower (deeper) or faster (higher), so they
-sound like cartoon versions of that person, not different people. To use separate
-readers, split their recordings into `gruff` and `high` instead.
+`--derive` remakes `gruff` and `high` from `normal` by playing it slower or
+faster. It overwrites the included recordings for those two.
 
 On an installed app, you can also copy the files to `~/barklm/voices/`, which
 takes priority over the installed ones.

@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from barklm.app import App
@@ -143,7 +144,8 @@ class Speaking(Base):
     def test_missing_sound_file_is_said_on_screen(self):
         for f in (Path(self.cfg.data_dir) / "voices" / "normal").iterdir():
             f.unlink()
-        self.app.handle("KEY_SPACE")
+        with mock.patch("barklm.app.SHIPPED", Path(self.cfg.data_dir) / "nothing-shipped"):
+            self.app.handle("KEY_SPACE")
         self.assertEqual([], self.plays())
         self.assertIn("No sound file", self.app.state.message)
 
