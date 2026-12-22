@@ -39,7 +39,7 @@ is used. `barklm/classify.py` (the rules and learning) is new in this port.
 | Y | the guess was right |
 | N, then 1-8 | wrong: pick the real answer |
 | N, then 0 | it was not a bark |
-| V | change voice: Aussie, High Aussie, Kiwi, Gruff Aussie |
+| V | change voice: Aussie, High Aussie, Kiwi, Gruff Aussie, Posh Brit |
 | R | say the phrase again |
 | 1-8 or 0 | answer directly when the guess is not sure |
 | ESC or Q | cancel, go back, or quit |
@@ -52,8 +52,8 @@ Y, N and the numbers mark the intent **guess**, not the phrase.
 
 The phrase depends only on the sound: pitch (low, mid, high), volume (quiet,
 normal, loud) and length (short, medium, long), giving 27. The words are in
-[barklm/phrases.yaml](barklm/phrases.yaml); edit them as you like. The Kiwi voice
-has its own wording. Because the phrase comes from the sound and the guess from
+[barklm/phrases.yaml](barklm/phrases.yaml); edit them as you like. The Kiwi and
+British voices have their own wording. Because the phrase comes from the sound and the guess from
 the rules, the two will not always agree.
 
 Volume depends on the mic and how far away the dog is. If every bark comes out
@@ -62,9 +62,9 @@ quiet or loud, change `quiet_db` and `loud_db` in the settings.
 ## Voices
 
 Sound files go in `voices/<voice>/<pitch>-<volume>-<length>.wav`, where voice is
-`normal`, `high`, `gruff` or `kiwi`. You only need to record two people:
+`normal`, `high`, `gruff`, `kiwi` or `british`. You only need to record three people:
 
-1. Print the lines, in order, for an Australian and a New Zealand reader:
+1. Print the lines, in order, for an Australian, a New Zealand and a British reader:
 
 ```bash
 python barklm_cp0.py --script au
@@ -72,6 +72,10 @@ python barklm_cp0.py --script au
 
 ```bash
 python barklm_cp0.py --script nz
+```
+
+```bash
+python barklm_cp0.py --script uk
 ```
 
 2. Each reads all 27 lines into one 16-bit WAV file, pausing for at least a second
@@ -84,6 +88,10 @@ python barklm_cp0.py --split aussie-take.wav normal
 
 ```bash
 python barklm_cp0.py --split kiwi-take.wav kiwi
+```
+
+```bash
+python barklm_cp0.py --split british-take.wav british
 ```
 
 4. Make the gruff and high-pitched voices from the Australian one:

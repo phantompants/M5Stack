@@ -1,31 +1,31 @@
 # One phrase for each kind of bark: pitch (low, mid, high) - volume (quiet,
 # normal, loud) - length (short, medium, long).
-# au: the gruff, normal and high voices. nz: the kiwi voice.
+# au: the gruff, normal and high voices. nz: the kiwi voice. uk: the British one.
 # Change the words here, then remake the matching sound file.
-low-quiet-short:    {au: "Hmm. What was that?", nz: "Hmm. What was that, bro?"}
-low-quiet-medium:   {au: "I'm keeping an eye on it, mate.", nz: "Just keeping an eye on it. Sweet as."}
-low-quiet-long:     {au: "I've got a funny feeling about this.", nz: "Yeah, nah. Something's a bit off."}
-low-normal-short:   {au: "Oi. Over here.", nz: "Oi, bro. Over here."}
-low-normal-medium:  {au: "Reckon someone's out there.", nz: "I reckon someone's out there, eh."}
-low-normal-long:    {au: "Now listen here, I'm not rapt about this.", nz: "Bro, I'm not feeling this one."}
-low-loud-short:     {au: "Oi! Rack off!", nz: "Oi! Jog on, bro!"}
-low-loud-medium:    {au: "This is my patch, mate!", nz: "This is my whare, bro!"}
-low-loud-long:      {au: "Get off my lawn, you drongo!", nz: "Back it up, bro. Not on my lawn!"}
-mid-quiet-short:    {au: "Psst. You busy?", nz: "Psst. You busy, bro?"}
-mid-quiet-medium:   {au: "Any chance of a snag?", nz: "Any chance of a feed? That'd be choice."}
-mid-quiet-long:     {au: "I'm a bit bored, to be honest.", nz: "Pretty bored over here, not gonna lie."}
-mid-normal-short:   {au: "G'day!", nz: "Chur, bro!"}
-mid-normal-medium:  {au: "How about a walk this arvo?", nz: "Walk this arvo? Sweet as."}
-mid-normal-long:    {au: "Excuse me, it's well past tea time.", nz: "Bro, it's way past kai time."}
-mid-loud-short:     {au: "Chuck us the ball!", nz: "Biff us the ball, bro!"}
-mid-loud-medium:    {au: "Oi, I'm talking to you!", nz: "Oi, bro, I'm talking to you!"}
-mid-loud-long:      {au: "Come on, let's get cracking!", nz: "Come on, let's crack into it, bro!"}
-high-quiet-short:   {au: "Um, hello?", nz: "Um, hey bro?"}
-high-quiet-medium:  {au: "Don't forget about me, eh?", nz: "Don't forget about me, eh bro?"}
-high-quiet-long:    {au: "I could really use a cuddle.", nz: "Could use a cuddle, not gonna lie."}
-high-normal-short:  {au: "You beauty!", nz: "Sweet as!"}
-high-normal-medium: {au: "Oh, you're home! Ripper!", nz: "You're home! Sweet as, bro!"}
-high-normal-long:   {au: "Where have you been all day?", nz: "Where've you been all day, bro?"}
-high-loud-short:    {au: "Crikey!", nz: "Far out, bro!"}
-high-loud-medium:   {au: "Play with me! Right now!", nz: "Play time, bro! Hard out!"}
-high-loud-long:     {au: "Strewth, I can't take it any longer!", nz: "Bro, I seriously can't even right now!"}
+low-quiet-short:    {au: "Hmm. What was that?", nz: "Hmm. What was that, bro?", uk: "I beg your pardon?"}
+low-quiet-medium:   {au: "I'm keeping an eye on it, mate.", nz: "Just keeping an eye on it. Sweet as.", uk: "I'm keeping a discreet eye on that."}
+low-quiet-long:     {au: "I've got a funny feeling about this.", nz: "Yeah, nah. Something's a bit off.", uk: "I have a rather odd feeling about this."}
+low-normal-short:   {au: "Oi. Over here.", nz: "Oi, bro. Over here.", uk: "Excuse me. Over here, please."}
+low-normal-medium:  {au: "Reckon someone's out there.", nz: "I reckon someone's out there, eh.", uk: "I do believe there's someone about."}
+low-normal-long:    {au: "Now listen here, I'm not rapt about this.", nz: "Bro, I'm not feeling this one.", uk: "I must say, I'm not at all keen on this."}
+low-loud-short:     {au: "Oi! Rack off!", nz: "Oi! Jog on, bro!", uk: "Oi! Clear off!"}
+low-loud-medium:    {au: "This is my patch, mate!", nz: "This is my whare, bro!", uk: "This is my garden, thank you very much!"}
+low-loud-long:      {au: "Get off my lawn, you drongo!", nz: "Back it up, bro. Not on my lawn!", uk: "Kindly remove yourself from my lawn!"}
+mid-quiet-short:    {au: "Psst. You busy?", nz: "Psst. You busy, bro?", uk: "Pardon me, are you frightfully busy?"}
+mid-quiet-medium:   {au: "Any chance of a snag?", nz: "Any chance of a feed? That'd be choice.", uk: "Is there any chance of a biscuit?"}
+mid-quiet-long:     {au: "I'm a bit bored, to be honest.", nz: "Pretty bored over here, not gonna lie.", uk: "I'm ever so slightly bored."}
+mid-normal-short:   {au: "G'day!", nz: "Chur, bro!", uk: "How do you do?"}
+mid-normal-medium:  {au: "How about a walk this arvo?", nz: "Walk this arvo? Sweet as.", uk: "Shall we take a turn about the park?"}
+mid-normal-long:    {au: "Excuse me, it's well past tea time.", nz: "Bro, it's way past kai time.", uk: "Forgive me, but it's long past tea time."}
+mid-loud-short:     {au: "Chuck us the ball!", nz: "Biff us the ball, bro!", uk: "Throw the ball, there's a good chap!"}
+mid-loud-medium:    {au: "Oi, I'm talking to you!", nz: "Oi, bro, I'm talking to you!", uk: "I say, I'm talking to you!"}
+mid-loud-long:      {au: "Come on, let's get cracking!", nz: "Come on, let's crack into it, bro!", uk: "Come along, chop chop!"}
+high-quiet-short:   {au: "Um, hello?", nz: "Um, hey bro?", uk: "Er, hello?"}
+high-quiet-medium:  {au: "Don't forget about me, eh?", nz: "Don't forget about me, eh bro?", uk: "You haven't forgotten me, have you?"}
+high-quiet-long:    {au: "I could really use a cuddle.", nz: "Could use a cuddle, not gonna lie.", uk: "I could rather do with a cuddle."}
+high-normal-short:  {au: "You beauty!", nz: "Sweet as!", uk: "Oh, splendid!"}
+high-normal-medium: {au: "Oh, you're home! Ripper!", nz: "You're home! Sweet as, bro!", uk: "You're home! How absolutely marvellous!"}
+high-normal-long:   {au: "Where have you been all day?", nz: "Where've you been all day, bro?", uk: "Where on earth have you been all day?"}
+high-loud-short:    {au: "Crikey!", nz: "Far out, bro!", uk: "Blimey!"}
+high-loud-medium:   {au: "Play with me! Right now!", nz: "Play time, bro! Hard out!", uk: "Do play with me, this very instant!"}
+high-loud-long:     {au: "Strewth, I can't take it any longer!", nz: "Bro, I seriously can't even right now!", uk: "Good heavens, I simply can't bear it!"}

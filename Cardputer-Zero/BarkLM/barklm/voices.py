@@ -1,4 +1,4 @@
-"""Phrases for each kind of bark, the four voices, and their sound files.
+"""Phrases for each kind of bark, the five voices, and their sound files.
 
 Sound files are voices/<voice>/<pitch>-<volume>-<length>.wav. Files under the
 data folder are used ahead of the ones installed with the app.
@@ -17,11 +17,12 @@ import yaml
 
 from .detector import bout_prosody, detect_barks
 
-VOICES = ("normal", "high", "kiwi", "gruff")  # the order V steps through
-VOICE_NAMES = {"gruff": "Gruff Aussie", "normal": "Aussie", "high": "High Aussie", "kiwi": "Kiwi"}
+VOICES = ("normal", "high", "kiwi", "gruff", "british")  # the order V steps through
+VOICE_NAMES = {"gruff": "Gruff Aussie", "normal": "Aussie", "high": "High Aussie", "kiwi": "Kiwi", "british": "Posh Brit"}
 PITCHES, VOLUMES, LENGTHS = ("low", "mid", "high"), ("quiet", "normal", "loud"), ("short", "medium", "long")
 PHRASE_IDS = tuple("-".join(p) for p in product(PITCHES, VOLUMES, LENGTHS))
 SHIPPED = Path(__file__).resolve().parent.parent / "voices"
+_WORDINGS = {"kiwi": "nz", "british": "uk"}  # every other voice reads "au"
 _SHIFTS = {"gruff": 0.82, "high": 1.3}  # playback speed used by derive()
 
 
@@ -31,7 +32,7 @@ def load_phrases() -> dict:
 
 
 def phrase(phrase_id: str, voice: str) -> str:
-    return load_phrases()[phrase_id]["nz" if voice == "kiwi" else "au"]
+    return load_phrases()[phrase_id][_WORDINGS.get(voice, "au")]
 
 
 def _band(value: float, names: tuple, low: float, high: float) -> str:
