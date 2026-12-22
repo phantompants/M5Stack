@@ -24,7 +24,7 @@ class Phrases(unittest.TestCase):
         phrases = voices.load_phrases()
         self.assertEqual(27, len(phrases))
         self.assertEqual(set(voices.PHRASE_IDS), set(phrases))
-        for wording in ("au", "nz", "uk", "fr", "pirate", "engineer", "cyber"):
+        for wording in ("au", "nz", "uk", "fr", "pirate", "engineer", "cyber", "nanna"):
             self.assertEqual(27, len({p[wording] for p in phrases.values()}))
 
     def test_new_zealand_wording_has_sweet_as_and_bro(self):
@@ -57,6 +57,11 @@ class Phrases(unittest.TestCase):
         for word in ("phishing", "patch", "firewall"):
             self.assertIn(word, text)
 
+    def test_nanna_wording_sounds_like_nanna(self):
+        text = " ".join(p["nanna"].lower() for p in voices.load_phrases().values())
+        for word in ("dear", "cuppa", "cardigan"):
+            self.assertIn(word, text)
+
     def test_voice_decides_the_wording(self):
         phrases = voices.load_phrases()
         for voice in ("gruff", "normal", "high"):
@@ -67,6 +72,7 @@ class Phrases(unittest.TestCase):
         self.assertEqual(phrases["low-loud-long"]["pirate"], voices.phrase("low-loud-long", "pirate"))
         self.assertEqual(phrases["low-loud-long"]["engineer"], voices.phrase("low-loud-long", "engineer"))
         self.assertEqual(phrases["low-loud-long"]["cyber"], voices.phrase("low-loud-long", "cyber"))
+        self.assertEqual(phrases["low-loud-long"]["nanna"], voices.phrase("low-loud-long", "nanna"))
 
 
 class Buckets(unittest.TestCase):

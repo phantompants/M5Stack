@@ -1,4 +1,4 @@
-"""Phrases for each kind of bark, the nine voices, and their sound files.
+"""Phrases for each kind of bark, the ten voices, and their sound files.
 
 Sound files are voices/<voice>/<pitch>-<volume>-<length>.wav. Files under the
 data folder are used ahead of the ones installed with the app.
@@ -17,12 +17,12 @@ import yaml
 
 from .detector import bout_prosody, detect_barks
 
-VOICES = ("normal", "high", "kiwi", "gruff", "british", "french", "pirate", "engineer", "cyber")  # the order V steps through
-VOICE_NAMES = {"gruff": "Gruff Aussie", "normal": "Aussie", "high": "High Aussie", "kiwi": "Kiwi", "british": "Posh Brit", "french": "French", "pirate": "Pirate", "engineer": "Signal Eng", "cyber": "Cyber Eng"}
+VOICES = ("normal", "high", "kiwi", "gruff", "british", "french", "pirate", "engineer", "cyber", "nanna")  # the order V steps through
+VOICE_NAMES = {"gruff": "Gruff Aussie", "normal": "Aussie", "high": "High Aussie", "kiwi": "Kiwi", "british": "Posh Brit", "french": "French", "pirate": "Pirate", "engineer": "Signal Eng", "cyber": "Cyber Eng", "nanna": "Nanna"}
 PITCHES, VOLUMES, LENGTHS = ("low", "mid", "high"), ("quiet", "normal", "loud"), ("short", "medium", "long")
 PHRASE_IDS = tuple("-".join(p) for p in product(PITCHES, VOLUMES, LENGTHS))
 SHIPPED = Path(__file__).resolve().parent.parent / "voices"
-_WORDINGS = {"kiwi": "nz", "british": "uk", "french": "fr", "pirate": "pirate", "engineer": "engineer", "cyber": "cyber"}  # every other voice reads "au"
+_WORDINGS = {"kiwi": "nz", "british": "uk", "french": "fr", "pirate": "pirate", "engineer": "engineer", "cyber": "cyber", "nanna": "nanna"}  # every other voice reads "au"
 _SHIFTS = {"gruff": 0.82, "high": 1.3}  # playback speed used by derive()
 
 

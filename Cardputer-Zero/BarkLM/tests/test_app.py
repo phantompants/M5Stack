@@ -126,7 +126,7 @@ class Speaking(Base):
     def test_v_changes_voice_wording_and_speaks_it(self):
         self.app.handle("KEY_SPACE")
         sound = self.app.state.sound
-        for voice in ("high", "kiwi", "gruff", "british", "french", "pirate", "engineer", "cyber", "normal"):
+        for voice in ("high", "kiwi", "gruff", "british", "french", "pirate", "engineer", "cyber", "nanna", "normal"):
             self.app.handle("KEY_V")
             self.assertEqual((voice, phrase(sound, voice)), (self.app.state.voice, self.app.state.phrase))
             self.assertEqual(f"play {voice}/{sound}", self.plays()[-1])
