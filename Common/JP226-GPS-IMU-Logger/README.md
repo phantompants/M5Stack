@@ -78,7 +78,7 @@ JP226-GPS-IMU-Logger was built for a charity drive. We drive a Jurassic Park
 tribute Ford Ranger and raise funds for **Variety – the Children's Charity**,
 which is also why there is a dinosaur in every corner of this firmware. You can
 donate to our team, **The Fast and the Fossilized**, on our
-[Variety 4WD Queensland fundraising page](https://www.variety4wdqld.com.au/t/thefastandthefossilized).
+[Variety 4WD Queensland fundraising page](https://thefastandthefossilized.com).
 
 If you like JP226-GPS-IMU-Logger and would like to support its continued
 development, donations are welcome through
