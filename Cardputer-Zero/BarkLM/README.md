@@ -203,21 +203,12 @@ python barklm_cp0.py --data ./scratch --wav your-clip.wav
 python barklm_cp0.py --screenshots screenshots
 ```
 
-## Not tested on hardware
+## Hardware testing
 
-This has never run on a CardputerZero. Check:
+The app has been built, installed, and run successfully on a CardputerZero.
+This confirms the app runs on the tested device; the bark-intent guesses remain
+experimental and have not been validated against real dogs.
 
-- **Microphone:** that `arecord` opens it, the level, and whether `on_db` or
-  `abs_floor_db` need changing. M5Stack's AppBuilder has only a skeleton capture
-  example.
-- **Screen and keyboard:** the screen code is copied from the GPS logger in this
-  repo and the key code adapted from it. SPACE, Y, N and the digits 0-8 need checking.
-- **Speaker:** that `aplay` is heard. M5Stack's notes mention an amplifier
-  enable pin (GPIO 24) that this app does not set.
-- **Speed and memory** on the CM0.
-- **Launcher install**, and whether the launcher also reacts to ESC.
-- **Real barks.** All tests use made-up tone bursts.
-
-Before `czdev publish`: set `store.share_code` and replace the desktop-drawn
-screenshots. M5Stack's own documentation site was not reachable while this was
-written, so hardware details come from their AppBuilder examples.
+Before publishing to the CardputerZero catalog with `czdev publish`, set
+`store.share_code` and replace the desktop-drawn screenshots with captures from
+the device.
