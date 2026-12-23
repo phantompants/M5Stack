@@ -1,0 +1,47 @@
+name: Build CardputerZero BarkLM DEB
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Cardputer-Zero/BarkLM/**"
+      - ".github/workflows/build-cardputerzero-barklm-deb.yml"
+  pull_request:
+    paths:
+      - "Cardputer-Zero/BarkLM/**"
+      - ".github/workflows/build-cardputerzero-barklm-deb.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev python3 python3-numpy python3-pil python3-yaml
+
+      - name: Check and test app
+        working-directory: Cardputer-Zero/BarkLM
+        run: bash packaging/build.sh
+
+      - name: Package with official AppBuilder tooling
+        env:
+          APPBUILDER_DIR: ${{ runner.temp }}/CardputerZero-AppBuilder
+        run: |
+          git clone --depth 1 https://github.com/CardputerZero/AppBuilder.git "$APPBUILDER_DIR"
+          "$APPBUILDER_DIR/scripts/pack-deb.sh" \
+            "$GITHUB_WORKSPACE/Cardputer-Zero/BarkLM" \
+            --skip-build \
+            --output-dir "$GITHUB_WORKSPACE/Cardputer-Zero/BarkLM/build"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barklm-cp0-arm64
+          path: Cardputer-Zero/BarkLM/build/*.deb
+          if-no-files-found: error

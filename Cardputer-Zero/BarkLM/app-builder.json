@@ -1,0 +1,33 @@
+{
+  "package_name": "barklm-cp0",
+  "version": "2026.12.01",
+  "app_name": "BarkLM",
+  "bin_name": "barklm-cp0",
+  "description": "Offline, experimental bark guesser (port of GudevPatrik/BarkLM)",
+  "store": {
+    "summary": "Experimental offline bark guesser. Not a vet check.",
+    "description": "Press SPACE near a barking dog to record a 2 second clip, see one of 27 phrases matched to the bark's pitch, volume and length, and a guess at what it means or 'not sure'. Ten AI-generated voices. Mark the guess right or wrong; marked barks teach it about your dog. Runs entirely on the device: no account, no network. The guesses are unproven and are not a vet check. Port of GudevPatrik/BarkLM (MIT) without its AI service or neural model.",
+    "categories": ["Hardware & IoT", "System Tools"],
+    "screenshots": [
+      "screenshots/1_ready.png",
+      "screenshots/2_recording.png",
+      "screenshots/3_result.png",
+      "screenshots/4_not_sure.png"
+    ],
+    "icon": "packaging/icon.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/phantompants/M5Stack/tree/main/Cardputer-Zero/BarkLM",
+    "author": { "github": "jp226prints", "display_name": "JP226 Prints" },
+    "share_code": "TODO",
+    "permissions": {
+      "camera": false,
+      "microphone": true,
+      "imu": false,
+      "network": false,
+      "additional_hardware": false,
+      "background_service": false,
+      "external_display": false
+    },
+    "locales": {}
+  }
+}

@@ -1,0 +1,59 @@
+# BarkLM — phrase lexicon used by the on-device decoder.
+# Copied from https://github.com/GudevPatrik/BarkLM at 2b1b0fd (MIT, see ../LICENSE).
+# Each intent has three arousal tiers (calm / engaged / urgent).
+# The decoder picks a tier from predicted arousal and a phrase from the tier
+# deterministically by sample hash, so the same bark gets the same sentence.
+
+alert:
+  emoji: "🚨"
+  calm: ["Someone's out there.", "I hear something."]
+  engaged: ["Heads up! A stranger is at the door.", "Hold on, someone's walking around."]
+  urgent: ["ALERT! Intruder at the door!", "Everybody up — uninvited guests!"]
+
+play:
+  emoji: "🎾"
+  calm: ["Wanna play?", "The ball was here somewhere…"]
+  engaged: ["Let's play! Throw it!", "Catch me if you can!"]
+  urgent: ["PLAY! NOW! THROW IT!", "I can't wait any longer — game on!"]
+
+attention:
+  emoji: "👀"
+  calm: ["Look at me.", "Hey, I'm here."]
+  engaged: ["Give me a minute, please.", "Stop looking at the screen, look at me."]
+  urgent: ["I'M RIGHT HERE! Pay attention!", "Why are you ignoring me?!"]
+
+hunger:
+  emoji: "🍖"
+  calm: ["Looks like dinner time.", "The bowl is empty."]
+  engaged: ["I'm hungry. Feed me, please.", "That smells good. Can I have some?"]
+  urgent: ["FOOD! I haven't eaten in forever!", "Food needed urgently, no joke!"]
+
+outside:
+  emoji: "🚪"
+  calm: ["Maybe a walk?", "The weather's probably nice out there."]
+  engaged: ["Let's go outside!", "Leash is by the door, I'm ready."]
+  urgent: ["OUTSIDE! URGENT!", "I really need to go out right now!"]
+
+anxiety:
+  emoji: "😟"
+  calm: ["I feel a bit uneasy.", "You're not leaving, are you?"]
+  engaged: ["Don't leave me alone.", "I'm scared, stay close."]
+  urgent: ["Come back! I'm really scared!", "Please don't go!"]
+
+greeting:
+  emoji: "👋"
+  calm: ["Oh, hi.", "Good to see you."]
+  engaged: ["You're home! I missed you!", "Hi-hi-hi!"]
+  urgent: ["YOU'RE BACK! BEST DAY EVER!", "I waited so long! Hug me!"]
+
+pain:
+  emoji: "🩺"
+  calm: ["I don't feel quite right.", "Something's bothering me."]
+  engaged: ["It hurts. Please take a look.", "It hurts here, be careful."]
+  urgent: ["It hurts a lot! Help!", "Pain! I need help!"]
+
+_uncertain:
+  emoji: "❔"
+  text: ["Not sure I got that. Sounds like “{a}” or “{b}”."]
+
+_names: {alert: alert, play: play, attention: attention, hunger: hunger, outside: walk, anxiety: anxiety, greeting: greeting, pain: pain}

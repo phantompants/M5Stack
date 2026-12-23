@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# video: /dev/fb0, input: keyboard, audio: microphone
+for grp in video input audio; do
+    if getent group "$grp" >/dev/null && id -u pi >/dev/null 2>&1; then
+        usermod -aG "$grp" pi || true
+    fi
+done
+exit 0

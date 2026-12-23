@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.deb
+build/
+.env
+# recordings and results belong on the device, not in git
+*.wav
+!voices/*/*.wav
+results.jsonl
+results.csv
