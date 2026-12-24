@@ -23,6 +23,14 @@ real AtomS3. The AtomS3 sits loosely and can fall out if the ball is turned
 over. Use a thin, flexible USB cable. Have someone qualified check the design
 before it is used.
 
+## Printed left-hand handle
+
+`print/atoms3-mouse-handle.3mf` (or `.stl`) holds the AtomS3 under your left
+thumb, tilted 25 degrees towards you. `atoms3-mouse-all.3mf` has the ball, base
+and handle together. No supports. The cable leaves through the foot; a
+right-angle USB-C plug will probably be needed (port position not confirmed).
+It may tip when stood up with the cable pulling on it. Not yet printed.
+
 ## Status
 
 First version. USB only. Bluetooth is not written yet. Not yet tested on
