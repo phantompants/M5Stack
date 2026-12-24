@@ -10,6 +10,7 @@ when you stop. The match is not exactly one to one: set the speed in 3DxWare.
 | Tilt or twist | Rotate the model |
 | Hold the screen and tilt | Pan |
 | Hold the screen and twist | Zoom |
+| Double-click the screen | Pause or resume |
 
 ## Printed ball and desk base
 

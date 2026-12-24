@@ -14,6 +14,8 @@ constexpr float DEADZONE_DPS = 3.0f;    // ignores sensor noise and shake
 constexpr float FULL_DPS     = 150.0f;  // turning speed that gives full output
 constexpr int   AXIS_MAX = 350;
 constexpr uint32_t HOLD_MS = 150;       // ignore the bump from pressing
+constexpr uint32_t CLICK_MS = 300;     // longest press that counts as a click
+constexpr uint32_t DOUBLE_MS = 400;    // longest gap between the two clicks
 constexpr float SIGN_X = 1, SIGN_Y = 1, SIGN_Z = 1;
 
 struct Axes { int16_t tx = 0, ty = 0, tz = 0, rx = 0, ry = 0, rz = 0; };
@@ -33,15 +35,17 @@ inline int16_t scale(float v) {
 class Mapper {
  public:
   bool panning() const { return panning_; }
+  bool paused() const { return paused_; }
 
   // gyro in deg/s with bias already removed.
   Axes update(float gx, float gy, float gz, bool pressed, uint32_t now) {
     if (pressed && !wasPressed_) pressedAt_ = now;
+    if (!pressed && wasPressed_) released(now);
     wasPressed_ = pressed;
-    panning_ = pressed && now - pressedAt_ >= HOLD_MS;
+    panning_ = !paused_ && pressed && now - pressedAt_ >= HOLD_MS;
 
     Axes out;
-    if (pressed && !panning_) return out;
+    if (paused_ || (pressed && !panning_)) return out;
     int16_t x = scale(SIGN_X * gx), y = scale(SIGN_Y * gy), z = scale(SIGN_Z * gz);
     if (panning_) { out.tx = y; out.tz = x; out.ty = z; }  // pan, twist zooms
     else          { out.rx = x; out.ry = y; out.rz = z; }  // rotate
@@ -49,6 +53,18 @@ class Mapper {
   }
 
  private:
+  void released(uint32_t now) {
+    if (now - pressedAt_ > CLICK_MS) { clicked_ = false; return; }
+    if (clicked_ && pressedAt_ - clickedAt_ <= DOUBLE_MS) {
+      paused_ = !paused_;
+      clicked_ = false;
+    } else {
+      clicked_ = true;
+      clickedAt_ = now;
+    }
+  }
+  bool paused_ = false, clicked_ = false;
+  uint32_t clickedAt_ = 0;
   bool wasPressed_ = false, panning_ = false;
   uint32_t pressedAt_ = 0;
 };

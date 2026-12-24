@@ -83,7 +83,8 @@ void setup() {
 }
 
 void loop() {
-  static bool wasPanning = false, wasMoving = false;
+  static int mode = 0;   // 0 rotate, 1 pan, 2 paused
+  static bool wasMoving = false;
   static uint32_t last = 0;
 
   M5.update();
@@ -94,9 +95,12 @@ void loop() {
   motion::Axes a = mapper.update(d.gyro.x - bias[0], d.gyro.y - bias[1],
                                  d.gyro.z - bias[2], M5.BtnA.isPressed(), last);
 
-  if (mapper.panning() != wasPanning) {
-    wasPanning = mapper.panning();
-    show(wasPanning ? "Pan" : "Rotate", wasPanning ? TFT_DARKGREEN : TFT_NAVY);
+  int now = mapper.paused() ? 2 : mapper.panning() ? 1 : 0;
+  if (now != mode) {
+    mode = now;
+    if (mode == 2)      show("Paused", TFT_DARKGREY);
+    else if (mode == 1) show("Pan", TFT_DARKGREEN);
+    else                show("Rotate", TFT_NAVY);
   }
 
   // Send while moving, plus one all-zero report to stop.

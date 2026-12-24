@@ -18,5 +18,18 @@ int main() {
   assert(m.panning() && a.tz > 0 && a.tx > 0 && a.ty > 0 && !a.rx);
   m.update(0, 0, 0, false, 400);
   assert(!m.panning());
+  // double-click pauses, and again resumes
+  m.update(0, 0, 0, true, 1000);  m.update(0, 0, 0, false, 1100);
+  assert(!m.paused());
+  m.update(0, 0, 0, true, 1250);  m.update(0, 0, 0, false, 1350);
+  assert(m.paused() && isZero(m.update(90, 0, 0, false, 1400)));
+  m.update(0, 0, 0, true, 2000);
+  assert(isZero(m.update(90, 0, 0, true, 2400)) && !m.panning());  // no pan when paused
+  m.update(0, 0, 0, false, 2500);
+  m.update(0, 0, 0, true, 3000);  m.update(0, 0, 0, false, 3100);
+  m.update(0, 0, 0, true, 3900);  m.update(0, 0, 0, false, 4000);  // too slow
+  assert(m.paused());
+  m.update(0, 0, 0, true, 4100);  m.update(0, 0, 0, false, 4200);
+  assert(!m.paused() && m.update(90, 0, 0, false, 4300).rx > 0);
   puts("all tests passed");
 }
