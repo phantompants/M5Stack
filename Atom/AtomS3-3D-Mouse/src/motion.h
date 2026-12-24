@@ -15,7 +15,7 @@ constexpr float FULL_DPS     = 150.0f;  // turning speed that gives full output
 constexpr int   AXIS_MAX = 350;
 constexpr uint32_t HOLD_MS = 150;       // ignore the bump from pressing
 constexpr uint32_t CLICK_MS = 300;     // longest press that counts as a click
-constexpr uint32_t DOUBLE_MS = 400;    // longest gap between the two clicks
+constexpr uint32_t DOUBLE_MS = 400;    // longest gap between clicks
 constexpr float SIGN_X = 1, SIGN_Y = 1, SIGN_Z = 1;
 
 struct Axes { int16_t tx = 0, ty = 0, tz = 0, rx = 0, ry = 0, rz = 0; };
@@ -59,11 +59,14 @@ class Mapper {
  public:
   bool panning() const { return panning_; }
   bool paused() const { return paused_; }
+  // True once after three quick clicks: set the current angle as level.
+  bool takeReset() { bool r = reset_; reset_ = false; return r; }
 
   // gyro in deg/s with bias already removed.
   Axes update(float gx, float gy, float gz, bool pressed, uint32_t now) {
     if (pressed && !wasPressed_) pressedAt_ = now;
     if (!pressed && wasPressed_) released(now);
+    if (!pressed && clicks_ && now - clickedAt_ > DOUBLE_MS) act();
     wasPressed_ = pressed;
     panning_ = !paused_ && pressed && now - pressedAt_ >= HOLD_MS;
 
@@ -76,17 +79,20 @@ class Mapper {
   }
 
  private:
+  // Count quick clicks. Two = pause or resume, three = set level.
   void released(uint32_t now) {
-    if (now - pressedAt_ > CLICK_MS) { clicked_ = false; return; }
-    if (clicked_ && pressedAt_ - clickedAt_ <= DOUBLE_MS) {
-      paused_ = !paused_;
-      clicked_ = false;
-    } else {
-      clicked_ = true;
-      clickedAt_ = now;
-    }
+    if (now - pressedAt_ > CLICK_MS) { clicks_ = 0; return; }
+    if (clicks_ && pressedAt_ - clickedAt_ > DOUBLE_MS) act();
+    clicks_++;
+    clickedAt_ = now;
   }
-  bool paused_ = false, clicked_ = false;
+  void act() {
+    if (clicks_ == 2) paused_ = !paused_;
+    else if (clicks_ >= 3) reset_ = true;
+    clicks_ = 0;
+  }
+  bool paused_ = false, reset_ = false;
+  int clicks_ = 0;
   uint32_t clickedAt_ = 0;
   bool wasPressed_ = false, panning_ = false;
   uint32_t pressedAt_ = 0;

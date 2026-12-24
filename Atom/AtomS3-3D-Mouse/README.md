@@ -11,6 +11,7 @@ when you stop. The match is not exactly one to one: set the speed in 3DxWare.
 | Hold the screen and tilt | Pan |
 | Hold the screen and twist | Zoom |
 | Double-click the screen | Pause or resume |
+| Triple-click the screen | Set the current angle as level |
 
 ## Printed ball and desk base
 
@@ -50,9 +51,9 @@ Press reset afterwards.
 Or download `atoms3-3d-mouse-merged.bin` from the GitHub Actions run and write it
 at address `0x0` with esptool.
 
-The firmware reads which way is down at start-up, and again when you resume
-from pause, so the screen can sit at any angle. Start or resume it in the
-position you use it in.
+**Setting level (for the left-hand handle).** Hold it the way you use it and
+click the screen three times. Keep still while it says "Keep still". The angle
+is saved. For the ball, triple-click once with it sitting level.
 
 Keep the device still for the first second after plugging it in, while the gyro
 calibrates. Then install 3Dconnexion's 3DxWare on the computer.

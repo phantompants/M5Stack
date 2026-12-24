@@ -2,6 +2,7 @@
 #include <M5Unified.h>
 #include "USB.h"
 #include "USBHID.h"
+#include <Preferences.h>
 #include "motion.h"
 
 // Report 1: translation. Report 2: rotation. Six signed 16-bit axes in total.
@@ -41,6 +42,8 @@ class SpaceMouse : public USBHIDDevice {
 static SpaceMouse mouse;
 static motion::Mapper mapper;
 static motion::Level level;
+static Preferences prefs;
+static float up[3] = {0, 0, 1};   // accelerometer at the last still moment
 static float bias[3] = {0, 0, 0};
 
 static void show(const char* text, uint16_t colour) {
@@ -52,18 +55,19 @@ static void show(const char* text, uint16_t colour) {
 static void calibrateGyro() {
   show("Keep still", TFT_MAROON);
   delay(500);
-  float sum[3] = {0, 0, 0};
+  float sum[3] = {0, 0, 0}, acc[3] = {0, 0, 0};
   int n = 0;
   for (int i = 0; i < 200; i++) {
     if (M5.Imu.update()) {
       auto g = M5.Imu.getImuData().gyro;
-      sum[0] += g.x; sum[1] += g.y; sum[2] += g.z; n++;
+      auto a = M5.Imu.getImuData().accel;
+      sum[0] += g.x; sum[1] += g.y; sum[2] += g.z;
+      acc[0] += a.x; acc[1] += a.y; acc[2] += a.z; n++;
     }
     delay(5);
   }
   for (int i = 0; i < 3; i++) bias[i] = n ? sum[i] / n : 0;
-  auto a = M5.Imu.getImuData().accel;
-  level.set(a.x, a.y, a.z);
+  if (n) for (int i = 0; i < 3; i++) up[i] = acc[i] / n;
 }
 
 void setup() {
@@ -82,6 +86,9 @@ void setup() {
     while (true) delay(1000);
   }
   calibrateGyro();
+  // The saved level. Flat until it has been set.
+  prefs.begin("mouse");
+  level.set(prefs.getFloat("ux", 0), prefs.getFloat("uy", 0), prefs.getFloat("uz", 1));
   show("Rotate", TFT_NAVY);
 }
 
@@ -97,10 +104,21 @@ void loop() {
   auto d = M5.Imu.getImuData();
   float x = d.gyro.x - bias[0], y = d.gyro.y - bias[1], z = d.gyro.z - bias[2];
   level.apply(x, y, z);
-  bool wasPaused = mapper.paused();
   motion::Axes a = mapper.update(x, y, z, M5.BtnA.isPressed(), last);
-  // Resuming takes the angle you are holding it at now.
-  if (wasPaused && !mapper.paused()) level.set(d.accel.x, d.accel.y, d.accel.z);
+
+  if (mapper.takeReset()) {
+    if (mouse.ready()) mouse.send(motion::Axes());
+    wasMoving = false;
+    calibrateGyro();
+    level.set(up[0], up[1], up[2]);
+    prefs.putFloat("ux", up[0]);
+    prefs.putFloat("uy", up[1]);
+    prefs.putFloat("uz", up[2]);
+    show("Level set", TFT_DARKGREEN);
+    delay(700);
+    mode = -1;   // redraw
+    return;
+  }
 
   int now = mapper.paused() ? 2 : mapper.panning() ? 1 : 0;
   if (now != mode) {
