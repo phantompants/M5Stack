@@ -40,7 +40,7 @@ class SpaceMouse : public USBHIDDevice {
 
 static SpaceMouse mouse;
 static motion::Mapper mapper;
-static float gyroBias = 0;
+static float bias[3] = {0, 0, 0};
 
 static void show(const char* text, uint16_t colour) {
   M5.Display.fillScreen(colour);
@@ -51,13 +51,16 @@ static void show(const char* text, uint16_t colour) {
 static void calibrateGyro() {
   show("Keep still", TFT_MAROON);
   delay(500);
-  float sum = 0;
+  float sum[3] = {0, 0, 0};
   int n = 0;
   for (int i = 0; i < 200; i++) {
-    if (M5.Imu.update()) { sum += M5.Imu.getImuData().gyro.z; n++; }
+    if (M5.Imu.update()) {
+      auto g = M5.Imu.getImuData().gyro;
+      sum[0] += g.x; sum[1] += g.y; sum[2] += g.z; n++;
+    }
     delay(5);
   }
-  gyroBias = n ? sum / n : 0;
+  for (int i = 0; i < 3; i++) bias[i] = n ? sum[i] / n : 0;
 }
 
 void setup() {
@@ -88,8 +91,8 @@ void loop() {
   last = millis();
 
   auto d = M5.Imu.getImuData();
-  motion::Axes a = mapper.update(d.accel.x, d.accel.y, d.accel.z,
-                                 d.gyro.z - gyroBias, M5.BtnA.isPressed(), last);
+  motion::Axes a = mapper.update(d.gyro.x - bias[0], d.gyro.y - bias[1],
+                                 d.gyro.z - bias[2], M5.BtnA.isPressed(), last);
 
   if (mapper.panning() != wasPanning) {
     wasPanning = mapper.panning();

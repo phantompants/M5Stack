@@ -2,12 +2,14 @@
 
 Turns an M5Stack AtomS3 into a small USB 3D mouse using its 6-axis IMU.
 
+The model follows your movement. It turns as you turn the device and stops
+when you stop. The match is not exactly one to one: set the speed in 3DxWare.
+
 | Do this | Get this |
 |---|---|
-| Tilt | Rotate |
+| Tilt or twist | Rotate the model |
 | Hold the screen and tilt | Pan |
-| Twist | Zoom |
-| Click the screen | Set the current position as neutral |
+| Hold the screen and twist | Zoom |
 
 ## Status
 

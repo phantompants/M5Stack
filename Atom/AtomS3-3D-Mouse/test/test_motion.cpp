@@ -6,19 +6,17 @@ using namespace motion;
 
 int main() {
   Mapper m;
-  assert(isZero(m.update(0, 0, 1, 0, false, 0)));          // flat at rest
-  Axes a = m.update(0, 0.5f, 0.866f, 0, false, 10);        // 30 deg roll
-  assert(a.ry > 0 && !a.rx && !a.tx);                      // rotates
-  assert(m.update(0, 0, 1, 200, false, 20).ty == AXIS_MAX); // twist zooms
-  assert(isZero(m.update(0, 0, 1, 10, false, 30)));        // twist deadzone
+  assert(isZero(m.update(0, 0, 0, false, 0)));         // still
+  assert(isZero(m.update(2, -2, 2, false, 10)));       // noise
+  Axes a = m.update(60, 0, 0, false, 20);
+  assert(a.rx > 0 && !a.ry && !a.tx);                  // follows a tilt
+  assert(m.update(0, 0, -500, false, 30).rz == -AXIS_MAX);
+  assert(isZero(m.update(0, 0, 0, false, 40)));        // stops when you stop
 
-  assert(isZero(m.update(0, 0.5f, 0.866f, 0, true, 100))); // too soon to pan
-  a = m.update(0, 0.5f, 0.866f, 0, true, 500);
-  assert(m.panning() && a.tx > 0 && !a.ry);                // hold pans
-  m.update(0, 0, 1, 0, false, 600);
+  assert(isZero(m.update(60, 0, 0, true, 100)));       // press bump ignored
+  a = m.update(60, 40, 90, true, 300);
+  assert(m.panning() && a.tz > 0 && a.tx > 0 && a.ty > 0 && !a.rx);
+  m.update(0, 0, 0, false, 400);
   assert(!m.panning());
-
-  m.update(0, 0.5f, 0.866f, 0, true, 700);                 // click while tilted
-  assert(isZero(m.update(0, 0.5f, 0.866f, 0, false, 800))); // new neutral
   puts("all tests passed");
 }
