@@ -11,6 +11,17 @@ when you stop. The match is not exactly one to one: set the speed in 3DxWare.
 | Hold the screen and tilt | Pan |
 | Hold the screen and twist | Zoom |
 
+## Printed ball and desk base
+
+Files are in `print/`: a 60 mm ball that holds the AtomS3, and a 70 mm cup it
+turns in. Print the ball flat top down, no supports, in PLA. The 3MF holds the
+settings (set up for a Bambu P1S); the STL files do not.
+
+Not yet printed. The cable slot and button notches are not checked against a
+real AtomS3. The AtomS3 sits loosely and can fall out if the ball is turned
+over. Use a thin, flexible USB cable. Have someone qualified check the design
+before it is used.
+
 ## Status
 
 First version. USB only. Bluetooth is not written yet. Not yet tested on
