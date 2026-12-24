@@ -31,5 +31,17 @@ int main() {
   assert(m.paused());
   m.update(0, 0, 0, true, 4100);  m.update(0, 0, 0, false, 4200);
   assert(!m.paused() && m.update(90, 0, 0, false, 4300).rx > 0);
+  Level l;                                   // flat: unchanged
+  float x = 1, y = 2, z = 3;
+  l.apply(x, y, z);
+  assert(x == 1 && y == 2 && z == 3);
+  l.set(0, 0.8660254f, 0.5f);                // screen 60 degrees from flat
+  x = 0; y = 86.60254f; z = 50;              // turning about true vertical
+  l.apply(x, y, z);
+  assert(fabsf(x) < 0.01f && fabsf(y) < 0.01f && fabsf(z - 100) < 0.01f);
+  l.set(1, 0, 0);                            // on its side
+  x = 7; y = 0; z = 0;
+  l.apply(x, y, z);
+  assert(fabsf(z - 7) < 0.01f);
   puts("all tests passed");
 }

@@ -40,6 +40,7 @@ class SpaceMouse : public USBHIDDevice {
 
 static SpaceMouse mouse;
 static motion::Mapper mapper;
+static motion::Level level;
 static float bias[3] = {0, 0, 0};
 
 static void show(const char* text, uint16_t colour) {
@@ -61,6 +62,8 @@ static void calibrateGyro() {
     delay(5);
   }
   for (int i = 0; i < 3; i++) bias[i] = n ? sum[i] / n : 0;
+  auto a = M5.Imu.getImuData().accel;
+  level.set(a.x, a.y, a.z);
 }
 
 void setup() {
@@ -92,8 +95,12 @@ void loop() {
   last = millis();
 
   auto d = M5.Imu.getImuData();
-  motion::Axes a = mapper.update(d.gyro.x - bias[0], d.gyro.y - bias[1],
-                                 d.gyro.z - bias[2], M5.BtnA.isPressed(), last);
+  float x = d.gyro.x - bias[0], y = d.gyro.y - bias[1], z = d.gyro.z - bias[2];
+  level.apply(x, y, z);
+  bool wasPaused = mapper.paused();
+  motion::Axes a = mapper.update(x, y, z, M5.BtnA.isPressed(), last);
+  // Resuming takes the angle you are holding it at now.
+  if (wasPaused && !mapper.paused()) level.set(d.accel.x, d.accel.y, d.accel.z);
 
   int now = mapper.paused() ? 2 : mapper.panning() ? 1 : 0;
   if (now != mode) {

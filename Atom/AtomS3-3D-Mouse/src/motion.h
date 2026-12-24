@@ -32,6 +32,29 @@ inline int16_t scale(float v) {
   return (int16_t)lroundf(copysignf(k * AXIS_MAX, v));
 }
 
+// Rotates gyro readings so that Z is true vertical, whatever angle the screen is
+// held at. Set it from the accelerometer while the device is still.
+class Level {
+ public:
+  void set(float ax, float ay, float az) {
+    float n = sqrtf(ax * ax + ay * ay + az * az);
+    if (n < 0.5f) return;                 // no usable reading
+    ux_ = ax / n; uy_ = ay / n; uz_ = az / n;
+  }
+  // Shortest rotation that takes the measured "up" to +Z.
+  void apply(float& x, float& y, float& z) const {
+    if (uz_ < -0.999f) { y = -y; z = -z; return; }   // face down
+    float vx = uy_, vy = -ux_;            // up x (0,0,1)
+    float k = (vx * x + vy * y) / (1 + uz_);
+    float nx = x * uz_ + vy * z + vx * k;
+    float ny = y * uz_ - vx * z + vy * k;
+    float nz = z * uz_ + vx * y - vy * x;
+    x = nx; y = ny; z = nz;
+  }
+ private:
+  float ux_ = 0, uy_ = 0, uz_ = 1;
+};
+
 class Mapper {
  public:
   bool panning() const { return panning_; }

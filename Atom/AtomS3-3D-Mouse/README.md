@@ -50,6 +50,10 @@ Press reset afterwards.
 Or download `atoms3-3d-mouse-merged.bin` from the GitHub Actions run and write it
 at address `0x0` with esptool.
 
+The firmware reads which way is down at start-up, and again when you resume
+from pause, so the screen can sit at any angle. Start or resume it in the
+position you use it in.
+
 Keep the device still for the first second after plugging it in, while the gyro
 calibrates. Then install 3Dconnexion's 3DxWare on the computer.
 
