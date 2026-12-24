@@ -27,10 +27,12 @@ before it is used.
 ## Printed left-hand handle
 
 `print/atoms3-mouse-handle.3mf` (or `.stl`) holds the AtomS3 under your left
-thumb, tilted 25 degrees towards you. `atoms3-mouse-all.3mf` has the ball, base
-and handle together. No supports. The cable leaves through the foot; a
-right-angle USB-C plug will probably be needed (port position not confirmed).
-It may tip when stood up with the cable pulling on it. Not yet printed.
+thumb, screen 60 degrees from flat, USB port facing down.
+`atoms3-mouse-all.3mf` has the ball, base and handle together. No supports.
+Use a straight USB-C plug with a body no bigger than 12 x 7 x 25 mm; the cable
+runs down the handle and out of the foot. The port position is not confirmed
+against a real AtomS3, and the handle may tip when stood on a desk. Not yet
+printed. Have someone qualified check the design before it is used.
 
 ## Status
 
