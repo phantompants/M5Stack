@@ -1,0 +1,41 @@
+name: Build AtomS3 3D Mouse
+
+on:
+  push:
+    paths:
+      - 'Atom/AtomS3-3D-Mouse/**'
+      - '.github/workflows/build-atoms3-3d-mouse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Atom/AtomS3-3D-Mouse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Host tests
+        run: cd test && g++ -std=c++17 -I../src test_motion.cpp && ./a.out
+      - name: Build firmware
+        run: |
+          pip install platformio
+          pio run
+      - name: Merge into one image
+        run: |
+          B=.pio/build/m5stack-atoms3
+          A=$(find ~/.platformio/packages -name boot_app0.bin | head -1)
+          pio pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin \
+            -o "$PWD/atoms3-3d-mouse-merged.bin" \
+            0x0 "$PWD/$B/bootloader.bin" 0x8000 "$PWD/$B/partitions.bin" \
+            0xe000 "$A" 0x10000 "$PWD/$B/firmware.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atoms3-3d-mouse
+          path: Atom/AtomS3-3D-Mouse/atoms3-3d-mouse-merged.bin
